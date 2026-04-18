@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Guuleed Web Apps</title>
+
+<style>
+body {
+  font-family: Arial;
+  text-align: center;
+  background: #f4f4f4;
+}
+
+.container {
+  margin: 20px;
+  padding: 20px;
+  background: white;
+  border-radius: 10px;
+}
+
+input, button {
+  padding: 10px;
+  margin: 5px;
+}
+
+button {
+  cursor: pointer;
+}
+</style>
+
+</head>
+<body>
+
+<!-- PORTFOLIO -->
+<div class="container">
+  <h1>Guuleed Portfolio</h1>
+  <p>I'm a Web Developer</p>
+
+  <h3>Projects</h3>
+  <ul>
+    <li>Todo App</li>
+    <li>Calculator App</li>
+  </ul>
+</div>
+
+<!-- TODO APP -->
+<div class="container">
+  <h2>Todo App</h2>
+
+  <input type="text" id="task" placeholder="Enter task">
+  <button onclick="addTask()">Add</button>
+
+  <ul id="list"></ul>
+</div>
+
+<!-- CALCULATOR -->
+<div class="container">
+  <h2>Calculator</h2>
+
+  <input type="number" id="num1" placeholder="Number 1">
+  <input type="number" id="num2" placeholder="Number 2">
+
+  <br>
+
+  <button onclick="add()">+</button>
+  <button onclick="sub()">-</button>
+
+  <h3 id="result"></h3>
+</div>
+
+<script>
+// TODO APP
+function addTask() {
+  let task = document.getElementById("task").value;
+
+  if(task === "") return;
+
+  let li = document.createElement("li");
+  li.innerText = task;
+
+  document.getElementById("list").appendChild(li);
+
+  document.getElementById("task").value = "";
+}
+
+// CALCULATOR
+function add() {
+  let n1 = Number(document.getElementById("num1").value);
+  let n2 = Number(document.getElementById("num2").value);
+
+  document.getElementById("result").innerText = n1 + n2;
+}
+
+function sub() {
+  let n1 = Number(document.getElementById("num1").value);
+  let n2 = Number(document.getElementById("num2").value);
+
+  document.getElementById("result").innerText = n1 - n2;
+}
+</script>
+
+</body>
+</html>
